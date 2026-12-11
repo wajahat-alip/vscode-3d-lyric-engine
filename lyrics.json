@@ -1,0 +1,104 @@
+{
+  "_help": "Fixed Line 13 completion hold + clean 6.0s finale sequence for Jenny (Hearteye Speed Mix).",
+  "start": 5,
+  "end": 47,
+  "bpm": null,
+  "bpmRange": [90, 180],
+  "finaleSeconds": 6.0,
+  "filename": "jenny.ts",
+  "lines": [
+    {
+      "code": "// [0:05] sync: 160 BPM ⚡",
+      "t": 0.05,
+      "dur": 0.85,
+      "pill": { "text": "160 BPM", "color": "cyan" }
+    },
+    {
+      "code": "jenny.darling(youre, my).bestFriend;",
+      "t": 1.0,
+      "dur": 2.1,
+      "pill": { "text": "bestFriend", "color": "gold" }
+    },
+    {
+      "code": "const secrets = hidden.scan();",
+      "t": 3.3,
+      "dur": 2.3,
+      "lens": { "type": "warn", "on": "secrets", "msg": "3 unspoken feelings" }
+    },
+    {
+      "code": "there.are(fewThings).youDontKnowOf;",
+      "t": 6.0,
+      "dur": 2.9,
+      "complete": "youDontKnowOf"
+    },
+    {
+      "code": "trace(heart.signals); // hidden",
+      "t": 9.2,
+      "dur": 2.4,
+      "hover": { "on": "signals", "text": "pulse: 164 BPM (elevated)" }
+    },
+    {
+      "code": "why.iBorrow(your, lipstick).soOften;",
+      "t": 12.0,
+      "dur": 2.9,
+      "pill": { "text": "lipstick", "color": "crimson" }
+    },
+    {
+      "code": "if (borrowed.count > 3) warn();",
+      "t": 15.2,
+      "dur": 2.4,
+      "lens": { "type": "error", "on": "borrowed", "msg": "4th time this week!" }
+    },
+    {
+      "code": "imUsing(your, shirt).as(pillowCase);",
+      "t": 18.0,
+      "dur": 3.7,
+      "pill": { "text": "pillowCase", "color": "cyan" }
+    },
+    {
+      "code": "if (pulse > MAX) throw \"CONFESS\";",
+      "t": 22.1,
+      "dur": 2.5,
+      "pill": { "text": "\"CONFESS\"", "color": "crimson" }
+    },
+    {
+      "code": "i.wannaRuin(our, friendship);",
+      "t": 25.0,
+      "dur": 2.7,
+      "lens": { "type": "error", "on": "wannaRuin", "msg": "Irreversible action!" }
+    },
+    {
+      "code": "we.shouldBe(lovers, instead);",
+      "t": 28.0,
+      "dur": 1.85,
+      "pill": { "text": "lovers", "color": "crimson" }
+    },
+    {
+      "code": "i.dontKnow(howTo).sayThis();",
+      "t": 30.0,
+      "dur": 2.35,
+      "lens": { "type": "warn", "on": "sayThis", "msg": "SpeechlessError" }
+    },
+    {
+      "code": "cause.youreReally(my).dearestFriend;",
+      "t": 32.55,
+      "dur": 2.45,
+      "pill": { "text": "dearestFriend", "color": "gold" },
+      "complete": "dearestFriend"
+    }
+  ],
+  "problems": [
+    { "sev": "ERR", "msg": "Type 'BestFriend' is not assignable to type 'Lover'", "loc": "jenny.ts 11:13" },
+    { "sev": "WARN", "msg": "'your.shirt' was never returned to owner", "loc": "jenny.ts 8:15" },
+    { "sev": "ERR", "msg": "Uncaught Error: don't know how to say this", "loc": "jenny.ts 12:18" },
+    { "sev": "WARN", "msg": "Heart rate exceeds 160 BPM threshold", "loc": "jenny.ts 9:5" }
+  ],
+  "command": "bun run jenny.ts",
+  "logs": [
+    { "color": "#59e1ff", "text": "[beat]    locked at {bpm} BPM" },
+    { "color": "#ffd166", "text": "[shirt]   status → pillow_case" },
+    { "color": "#c59bff", "text": "[status]  friendship → lovers" },
+    { "color": "#ff6fb5", "text": "[jenny]   really my dearest friend" }
+  ],
+  "victory": "✓ done — 0 errors"
+}

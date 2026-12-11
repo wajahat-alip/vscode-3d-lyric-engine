@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jenny.ts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="whip" x="-10%" y="-2%" width="120%" height="104%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="whipBlur" stdDeviation="0 0"></feGaussianBlur>
+    </filter>
+  </svg>
+  <div id="frame">
+    <div id="stage"><div id="blur"><div id="world"></div></div></div>
+    <div id="top">
+      <div class="tabs"><div class="tab"><b>TS</b><span id="fname"></span><i></i></div></div>
+      <div class="crumbs" id="crumbs"></div>
+    </div>
+    <div id="vignette"></div>
+    <div id="status"><span>⎇ main</span><span id="errcount"></span><span class="grow"></span><span id="pos"></span><span>TypeScript</span></div>
+    <div id="panel">
+      <div class="ptabs"><span data-tab="problems">PROBLEMS<em id="pcount">0</em></span><span>OUTPUT</span><span data-tab="terminal">TERMINAL</span><span>CONSOLE</span></div>
+      <div id="problems"></div>
+      <div id="terminal"><div id="term"></div></div>
+    </div>
+    <div id="tap"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

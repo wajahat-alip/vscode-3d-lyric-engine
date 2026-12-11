@@ -1,0 +1,17 @@
+{
+  "name": "jenny-lyric-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "preview": "node render.js --preview",
+    "play": "node render.js --play",
+    "tap": "node render.js --tap",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "jetbrains-mono": "^1.0.6",
+    "puppeteer-core": "^26.0.0"
+  },
+  "engines": { "node": ">=22.12" }
+}

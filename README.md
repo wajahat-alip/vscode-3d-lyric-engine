@@ -1,40 +1,43 @@
-# VS Code 3D Kinetic Lyric Video Engine
+# vscode-3d-lyric-engine
 
-A zero-dependency-Python + Node.js/Puppeteer/FFmpeg engine that turns any song into a **60 FPS `1080x1920` (9:16 vertical)** cinematic VS Code coding lyric video—complete with DSLR 3D camera physics, beat-synced visuals, mechanical keyboard SFX, and a 3D split-screen terminal finale.
+Turn any MP3 into a **60 FPS `1080x1920` (9:16 vertical)** 3D VS Code kinetic lyric video in pure code—with spring-physics macro camera tracking, mirrored reflections, beat-synced optics, mechanical keyboard SFX, and a 3D split-screen terminal finale.
 
-Once set up, you can generate unlimited videos for new songs **without writing code or opening an IDE**—just drop in `song.mp3`, paste a generated `lyrics.json`, and run `npm run render`.
+![Node.js >= 22.12](https://img.shields.io/badge/Node.js-%3E%3D22.12-339933?style=flat-square&logo=node.js&logoColor=white)
+![Puppeteer](https://img.shields.io/badge/Puppeteer-Headless%20Chrome-40B5A4?style=flat-square&logo=puppeteer&logoColor=white)
+![Python 3](https://img.shields.io/badge/Python%203-Stdlib%20Only-3776AB?style=flat-square&logo=python&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-H.264%20%2F%20AAC-007808?style=flat-square&logo=ffmpeg&logoColor=white)
 
----
-
-## Visual Features & Pipeline Highlights
-
-- **60 FPS `1080x1920` Vertical Renderer:** Powered by Node.js, `puppeteer-core` (4 parallel headless Chromium workers), FFmpeg (`libx264` H.264 `yuv420p` BT.709 + AAC 192k), and Python beat-sync analysis (`audio_analyze.py`).
-- **DSLR 3D Macro Cursor-Chase Camera:** Critically damped spring physics track the active caret across 13 alternating macro perspectives—dynamically zooming into active lyrics, pulling back on instrumental pauses, pulsing gently on detected beats/downbeats, and adding velocity-based horizontal whip-pan motion blur.
-- **3D Reflections, Tilt-Shift & Bokeh:** Real 3D mirrored under-text glossy reflections, shallow depth-of-field tilt-shift blur (`backdrop-filter` + distance defocus), 26 parallax floating bokeh dust particles, and a deep radial blueprint grid aesthetic.
-- **Live VS Code Syntax & IDE Effects:**
-  - Bundled **JetBrains Mono** font with TypeScript-style syntax highlighting, neon text glow, and per-keystroke flash/bounce.
-  - Glowing **highlight pills** (`cyan`, `gold`, `crimson`).
-  - Animated SVG **Error & Warning squiggles** + floating **Lens badges** (`error` / `warn`) synced with the status bar counter.
-  - **IntelliSense autocomplete** ghost text and popup (`Tab` completion pause).
-  - Floating **hover inspection tooltips** with cyan selection markers.
-- **Procedural Mechanical Keyboard & UI Audio:** Synthesizes stereo mechanical keystrokes, spacebars, `Enter`/`Tab` double-thocks, diagnostic alerts, terminal ticks, and victory chimes into `assets/keyclicks.wav`, then mixes them cleanly with your clipped track.
-- **3D Hinge-Flip Split-Screen Finale:** Smoothly hinges open the bottom VS Code panel on `PROBLEMS`, populates diagnostics (`ERR` / `WARN`), 3D-flips to `TERMINAL` with pre-logs, types and executes your finale command, prints BPM-aware colored logs, and reveals a glowing `0 errors` victory banner.
+![Hero Showcase](assets/hero-showcase.png)
 
 ---
 
-## Prerequisites & Installation
+## Live Demo Video (60 FPS Engine Output)
 
-### 1. System Requirements
+Rendered directly by this engine (`out/video-no-music.mp4` scaled to `540x960` for fast inline playback, preserving procedural mechanical keyclick SFX). Full `1080x1920` 60 FPS output is attached to the [`v1.0.0` GitHub Release](https://github.com/wajahat-alip/vscode-3d-lyric-engine/releases/tag/v1.0.0).
 
-- **Node.js `>= 22.12`** (check with `node -v`)
-- **Python 3** (`python3`, `python`, or `py -3` on `PATH` — uses **Python standard library only**, so **no `pip install` packages are needed**)
-- **FFmpeg & FFprobe** installed and available on your `PATH`
+https://raw.githubusercontent.com/wajahat-alip/vscode-3d-lyric-engine/main/assets/demo-preview.mp4
+
+---
+
+## Visual Step-by-Step Guide (Zero Coding Needed)
+
+![Step by Step Guide](assets/step-by-step-guide.png)
+
+Once installed, you never need to edit HTML, CSS, or JavaScript to make videos for new songs. Just follow these plain-English steps:
+
+### 1. Install Prerequisites (One-Time Setup)
+
+Make sure these tools are installed on your computer:
+
+- **Node.js `>= 22.12`** — [nodejs.org](https://nodejs.org/) (verify with `node -v`)
+- **Python 3** — [python.org](https://www.python.org/) (uses Python's built-in standard library only—no `pip install` packages required)
+- **FFmpeg & FFprobe** (available on your `PATH`):
   - **Windows:** `winget install Gyan.FFmpeg`
   - **macOS:** `brew install ffmpeg`
   - **Linux (Debian/Ubuntu):** `sudo apt update && sudo apt install ffmpeg`
-- **Google Chrome or Chromium:** Auto-detected in standard Windows, macOS, and Linux locations. If installed in a custom location, set the `CHROME_PATH` environment variable to the executable path.
+- **Google Chrome or Chromium** — automatically detected in standard OS install locations (or set `CHROME_PATH` if installed elsewhere)
 
-### 2. Install Project Dependencies
+Then clone the repo and install the Node dependencies (`puppeteer-core` and bundled `jetbrains-mono` webfonts):
 
 ```bash
 git clone https://github.com/wajahat-alip/vscode-3d-lyric-engine.git
@@ -42,57 +45,50 @@ cd vscode-3d-lyric-engine
 npm install
 ```
 
-`npm install` installs `puppeteer-core` and the bundled `jetbrains-mono` webfonts.
+### 2. Add Your Song (`song.mp3`)
 
----
+Drop any MP3 file into the root folder (right next to `package.json` and `audio_analyze.py`) and name it **`song.mp3`**.
 
-## Unlimited Song Workflow (Zero Coding Needed)
+- Only the slice between `start` and `end` seconds in `lyrics.json` is clipped and rendered (`assets/audio_clip.mp3`).
+- `audio_analyze.py` automatically detects BPM, beats, and downbeats into `assets/analysis.json`.
 
-Make as many lyric videos for new songs as you want in **3 simple steps**:
+### 3. Update `lyrics.json`
 
-### Step 1: Drop Your Song in the Project Root
+Copy the **AI Prompt** below, fill in your song title, start/end timestamps, and vocal lines, and paste the output into `lyrics.json`.
 
-Place your source MP3 in the root folder (right next to `package.json` and `audio_analyze.py`) and name it:
+- *(Optional)* Run `npm run preview` to render 9 keyframe PNGs in `out/preview/` in seconds.
+- *(Optional)* Run `npm run tap` to tap `Space` along with the song in Chrome and auto-save line timestamps back to `lyrics.json`, or `npm run play` to preview the live animation in your browser.
 
-```text
-song.mp3
+### 4. Render Your Video (`npm run render`)
+
+```bash
+npm run render
 ```
 
-> **Note:** `audio_analyze.py` looks for `song.mp3` (and also falls back to `song.mp3.mp3` on Windows). It automatically trims your chosen `[start, end]` window into `assets/audio_clip.mp3` and computes beat/downbeat timings into `assets/analysis.json`.
+The pipeline runs 4 parallel headless Chrome workers at `1080x1920` / `60 FPS`, synthesizes stereo mechanical keyclick audio (`assets/keyclicks.wav`), encodes via FFmpeg, validates streams with FFprobe, and saves:
 
-### Step 2: Generate `lyrics.json` Using Any AI Assistant
-
-Copy the **AI Lyrics Generator Prompt** below into ChatGPT, Claude, Gemini, or any LLM along with your song's title, clip `start`/`end` timestamps, and line-by-line vocal timings.
-
-### Step 3: Paste & Render
-
-1. Replace the contents of `lyrics.json` with the generated JSON.
-2. *(Optional)* Inspect keyframes quickly before a full render:
-   ```bash
-   npm run preview
-   ```
-   This saves 9 keyframe PNGs in `out/preview/`.
-3. *(Optional)* Fine-tune timings interactively in Chrome:
-   - `npm run tap` — Press `Enter` to play, tap `Space` on each line start, `Backspace` to undo, and `S` to save timestamps into `lyrics.json`.
-   - `npm run play` — Preview the live animation synced with `assets/audio_clip.mp3` in your browser.
-4. Run the full 60 FPS render:
-   ```bash
-   npm run render
-   ```
-
-### Output Files (`out/`)
-
-| File | Description |
+| Output File | What It Contains |
 | :--- | :--- |
-| `out/video-with-music.mp4` | Final `1080x1920` 60 FPS H.264/AAC video with clipped music (`0.92`) + mechanical keyclicks (`0.40`) mixed via `alimiter`. |
-| `out/video-no-music.mp4` | Same `1080x1920` 60 FPS video with **mechanical keyclicks & chime SFX only**—perfect for attaching official trending audio inside TikTok, Instagram Reels, or YouTube Shorts. |
-| `out/verify_grid.jpg` | 4x4 contact sheet sampled across 16 frames of the final render for instant visual QA. |
+| `out/video-with-music.mp4` | Final `1080x1920` 60 FPS video with clipped music + mechanical keyclicks mixed (`alimiter`). |
+| `out/video-no-music.mp4` | Final `1080x1920` 60 FPS video with **keyclick & chime SFX only**—ideal when adding official trending audio inside TikTok, Instagram Reels, or YouTube Shorts. |
+| `out/verify_grid.jpg` | 4x4 contact sheet across 16 evenly spaced frames for fast visual QA. |
 
 ---
 
-## Ready-to-Copy AI Lyrics Generator Prompt
+## How the 3D Engine Works
 
-Copy everything inside the box below, fill in the song details at the bottom, and paste it into any AI assistant:
+![Engine Features](assets/features-visual.png)
+
+1. **Macro Cursor-Chase Camera (`app.js`):** Critically damped spring physics (`x`, `y`, `scale`, `rx`, `ry`, `rz`) track the active typing caret across 13 alternating macro perspectives. The camera zooms in while typing, pulls back smoothly during instrumental pauses, pulses subtly on detected beats, adds horizontal whip-pan motion blur (`#whipBlur`) during fast line jumps, and clamps edges so code and popups stay inside the frame.
+2. **Real Mirrored Under-Text Reflections (`style.css`):** Every typed line renders a dedicated 3D-transformed `.reflect` layer (`scaleY(-0.56) skewX(-6deg)`) blurred (`3.5px`), gradient-masked, and modulated by beat intensity—paired with a `#tiltShift` depth-of-field blur overlay and 26 floating parallax bokeh dust particles.
+3. **IDE Effects & Mechanical Audio (`app.js` + `audio_analyze.py`):** JSON flags trigger glowing keyword `pill` capsules (`cyan`, `gold`, `crimson`), animated SVG `lens` error/warning squiggles + badges, floating `hover` tooltips, and `complete` IntelliSense `Tab` popups—each synced with procedurally synthesized stereo keystrokes, spacebars, `Enter`/`Tab` thocks, and chimes.
+4. **3D Hinge-Flip Terminal Finale (`app.js` + `style.css`):** For the final `finaleSeconds` of the clip, the bottom panel rises on a 3D perspective hinge showing `PROBLEMS` diagnostics, flips to `TERMINAL` with pre-logs, types and runs your `command`, prints BPM-aware colored logs (`{bpm}` auto-populated), and displays the glowing `victory` state while resetting error counts to `0`.
+
+---
+
+## Unlimited Songs Workflow (Copy-Paste AI Prompt)
+
+Copy everything inside the prompt box below, fill in your song details at the bottom, and paste it into Gemini, Claude, or ChatGPT to generate a brand-new `lyrics.json` for any song:
 
 ````text
 You are generating a `lyrics.json` configuration file for my 3D VS Code Kinetic Lyric Video Engine.
@@ -118,7 +114,7 @@ Return ONLY valid, raw JSON (no markdown code fences, no commentary, no trailing
    - `problems`: 3 to 4 objects with `{ "sev": "ERR" | "WARN", "msg": "<witty code-meets-lyric error>", "loc": "<filename> <line>:<col>" }`.
    - `command`: Short runner command matching the filename (e.g., `"bun run track_name.ts"`).
    - `logs`: 3 to 4 objects with `{ "color": "#59e1ff" | "#ffd166" | "#c59bff" | "#ff6fb5", "text": "<aligned terminal log>" }`. Include `{bpm}` in one log line—the engine replaces `{bpm}` automatically with the detected BPM.
-   - `victory`: Final green terminal status string (e.g., `"done - 0 errors"`).
+   - `victory`: Final green terminal status string (e.g., `"✓ done — 0 errors"`).
 
 ### Required JSON Schema
 {
@@ -144,7 +140,7 @@ Return ONLY valid, raw JSON (no markdown code fences, no commentary, no trailing
   "logs": [
     { "color": "#59e1ff", "text": "[beat]    locked at {bpm} BPM" }
   ],
-  "victory": "done - 0 errors"
+  "victory": "✓ done — 0 errors"
 }
 
 ### My Song Details (Fill This In)
@@ -164,49 +160,42 @@ Return ONLY valid, raw JSON (no markdown code fences, no commentary, no trailing
 
 ---
 
-## `lyrics.json` Schema Reference
+## `lyrics.json` Reference
 
 ### Top-Level Fields
 
 | Key | Type | Default / Example | Description |
 | :--- | :--- | :--- | :--- |
-| `start` | `number` | `5` | Start time in seconds within `song.mp3`. |
-| `end` | `number` | `47` | End time in seconds within `song.mp3`. Total video duration is `end - start`. |
-| `bpm` | `number \| null` | `null` | Manual BPM override. Keep `null` to let `audio_analyze.py` auto-detect tempo. |
-| `bpmRange` | `[number, number]` | `[90, 180]` | Minimum and maximum BPM search window for beat detection. |
+| `start` | `number` | `5` | Start time in seconds inside `song.mp3`. |
+| `end` | `number` | `47` | End time in seconds inside `song.mp3` (clip duration = `end - start`). |
+| `bpm` | `number \| null` | `null` | Manual BPM override; leave `null` for automatic beat detection. |
+| `bpmRange` | `[number, number]` | `[90, 180]` | Search range `[min, max]` for Python BPM comb-filter detection. |
 | `finaleSeconds` | `number` | `6.0` | Seconds reserved at the end of the clip for the 3D `PROBLEMS` -> `TERMINAL` finale. |
-| `filename` | `string` | `"jenny.ts"` | Displayed in the VS Code editor tab, breadcrumbs (`src > lyrics > <filename>`), and terminal pre-log. |
-| `lines` | `Line[]` | `[...]` | Ordered array of lyric code lines and animations. |
-| `problems` | `Problem[]` | `[...]` | Array of `{ sev: "ERR" \| "WARN", msg, loc }` shown when the finale panel slides up. |
+| `filename` | `string` | `"jenny.ts"` | Filename displayed in the editor tab, breadcrumbs, and terminal pre-log. |
+| `lines` | `Line[]` | `[...]` | Ordered lyric-code lines with optional timestamps and effects. |
+| `problems` | `Problem[]` | `[...]` | Array of `{ sev: "ERR" \| "WARN", msg, loc }` shown in the finale `PROBLEMS` tab. |
 | `command` | `string` | `"bun run jenny.ts"` | Command typed live into the terminal during the finale. |
-| `logs` | `Log[]` | `[...]` | Array of `{ color, text }` lines printed after the command executes (`{bpm}` is replaced with detected BPM). |
-| `victory` | `string` | `"✓ done — 0 errors"` | Final glowing green banner; also clears the `PROBLEMS` and status-bar error counts to `0`. |
+| `logs` | `Log[]` | `[...]` | Array of `{ color, text }` lines printed after command execution (`{bpm}` is replaced automatically). |
+| `victory` | `string` | `"✓ done — 0 errors"` | Glowing green victory text shown at the end; clears error counters to `0`. |
 
 ### `lines[]` Item Fields
 
 | Key | Required | Description |
 | :--- | :--- | :--- |
-| `code` | Yes* | Code string to syntax-highlight and type (*or use `parts: string[]` to split a line across half-beat pauses). Keep lines ~34 chars or under for optimal macro framing. |
-| `t` | Optional | Line start timestamp in seconds relative to clip start (`0.0`). If omitted, `app.js` auto-distributes timings on the half-beat grid. |
-| `dur` | Optional | Typing duration in seconds. Auto-calculated from character length and available room if omitted. |
-| `pill` | Optional | `{ "text": "<substring>", "color": "cyan" \| "gold" \| "crimson" }` — Renders a glowing neon capsule around `text`. |
-| `lens` | Optional | `{ "type": "warn" \| "error", "on": "<substring>", "msg": "<badge>" }` — Draws an animated SVG squiggle under `on` and pops a diagnostic Lens pill. |
-| `complete` | Optional | `"<substring>"` (length > 2) — Triggers IntelliSense ghost completion text and a `Tab` autocomplete popup before completing the token. |
-| `hover` | Optional | `{ "on": "<substring>", "text": "<tooltip>" }` — Highlights `on` and displays a floating VS Code hover inspection popup above the line. |
+| `code` | Yes* | Code string to syntax-highlight and type (*or `parts: string[]` to split pauses inside one line). Keep lines around 22–36 chars for best macro framing. |
+| `t` | Optional | Start time in seconds relative to clip start (`0.0`). Auto-distributed on the half-beat grid if omitted. |
+| `dur` | Optional | Typing duration in seconds. Auto-computed from character length and spacing if omitted. |
+| `pill` | Optional | `{ "text": "<substring>", "color": "cyan" \| "gold" \| "crimson" }` — Glowing highlight capsule around `text`. |
+| `lens` | Optional | `{ "type": "warn" \| "error", "on": "<substring>", "msg": "<badge>" }` — Animated squiggle under `on` + diagnostic Lens badge. |
+| `complete` | Optional | `"<substring>"` (length > 2) — IntelliSense ghost text + `Tab` autocomplete popup pause. |
+| `hover` | Optional | `{ "on": "<substring>", "text": "<tooltip>" }` — Floating VS Code hover inspection popup above `on`. |
 
 ---
 
-## Project Structure
+## Troubleshooting
 
-```text
-.
-├── app.js             # Shared timeline builder + 60 FPS 3D camera, reflections, DoF & DOM renderer
-├── audio_analyze.py   # Stdlib-only Python beat/BPM detector & mechanical keyclick WAV synthesizer
-├── index.html         # 1080x1920 VS Code stage, SVG whip-blur filter, status bar & finale panel
-├── lyrics.json        # Song config, timed code-lyrics, diagnostic lenses, and terminal finale
-├── package.json       # Scripts (render, preview, play, tap) & Node dependencies
-├── render.js          # Local server, parallel Puppeteer frame capturer & FFmpeg muxer/validator
-├── style.css          # Radial grid, 3D reflections, neon syntax colors, tilt-shift & panel styles
-├── assets/            # Generated clip audio, analysis.json, events.json, keyclicks.wav (gitignored)
-└── out/               # Rendered MP4s & verify_grid.jpg (gitignored)
-```
+- **`ffmpeg failed` or `ffprobe failed`:** Install FFmpeg and ensure both `ffmpeg` and `ffprobe` are on your system `PATH` (restart your terminal after installing).
+- **`Python 3 not found on PATH`:** Install Python 3 (`python3`, `python`, or `py -3` on Windows) and confirm `python --version` prints Python 3.x.
+- **`Chrome not found`:** Install Google Chrome or set `CHROME_PATH` to your Chrome/Chromium executable before running `npm run render`.
+- **`song.mp3 not found`:** Verify your audio file is in the project root folder (same folder as `package.json`) and named `song.mp3` (Windows Explorer sometimes hides `.mp3`—check File Explorer extensions; `song.mp3.mp3` is also accepted).
+- **Detected BPM is half/double expected tempo:** Narrow `bpmRange` in `lyrics.json` (e.g., `[140, 175]`) or set `"bpm": 160` directly.

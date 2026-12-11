@@ -8,14 +8,19 @@ __pycache__/
 # Render outputs (keep out/ directory via .gitkeep)
 out/*
 !out/.gitkeep
+out/*.mp4
 
-# Media & binary assets
+# Media & binary assets (allow lightweight docs assets below)
 *.mp4
 *.mp3
 *.wav
 assets/audio_clip.mp3
 assets/analysis.json
 assets/events.json
+
+# Whitelisted lightweight documentation media
+!assets/*.png
+!assets/demo-preview.mp4
 
 # Interactive tap-sync / local backups & legacy generator
 lyrics.backup.json

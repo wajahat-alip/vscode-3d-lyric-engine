@@ -17,6 +17,12 @@ Rendered directly by this engine (`out/video-no-music.mp4` scaled to `540x960` f
 
 https://raw.githubusercontent.com/wajahat-alip/vscode-3d-lyric-engine/main/assets/demo-preview.mp4
 
+<p align="center">
+  <a href="https://www.instagram.com/reel/DgvBKIOBlWr/" target="_blank">
+    <img src="https://img.shields.io/badge/Watch_Full_Reel_With_Audio-Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Watch on Instagram" />
+  </a>
+</p>
+
 ---
 
 ## Visual Step-by-Step Guide (Zero Coding Needed)
